@@ -26,47 +26,47 @@
 <defs><radialGradient id="pl0" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#90b1ce"/><stop offset=".55" stop-color="#3572A5"/><stop offset="1" stop-color="#1d3f5b"/></radialGradient></defs>
 <g>
   <animateMotion dur="26s" repeatCount="indefinite" begin="-23.6s" path="M280.0,255 a140,64.4 0 1,0 280,0 a140,64.4 0 1,0 -280,0"/>
-  <circle r="35.1" fill="#3572A5" opacity=".18"/>
-  <circle r="31.1" fill="url(#pl0)"/>
-  <text y="9.3" text-anchor="middle" class="s" font-size="22.4" font-weight="800" fill="#ffffff" fill-opacity=".85">Py</text>
-  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-0.6s" path="M38.06618097176889,0 a38.06618097176889,38.06618097176889 0 1,1 -76.13236194353777,0 a38.06618097176889,38.06618097176889 0 1,1 76.13236194353777,0"/></circle><circle r="2.2" fill="#e6edf3"><animateMotion dur="5.7s" repeatCount="indefinite" begin="-5.5s" path="M43.06618097176889,0 a43.06618097176889,43.06618097176889 0 1,1 -86.13236194353777,0 a43.06618097176889,43.06618097176889 0 1,1 86.13236194353777,0"/></circle><circle r="1.8" fill="#e6edf3"><animateMotion dur="7.4s" repeatCount="indefinite" begin="-1.8s" path="M48.06618097176889,0 a48.06618097176889,48.06618097176889 0 1,1 -96.13236194353777,0 a48.06618097176889,48.06618097176889 0 1,1 96.13236194353777,0"/></circle>
-  <text y="51.1" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">Python 47%</text>
+  <circle r="36.0" fill="#3572A5" opacity=".18"/>
+  <circle r="32.0" fill="url(#pl0)"/>
+  <text y="9.6" text-anchor="middle" class="s" font-size="23.0" font-weight="800" fill="#ffffff" fill-opacity=".85">Py</text>
+  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-0.6s" path="M39.0,0 a39.0,39.0 0 1,1 -78.0,0 a39.0,39.0 0 1,1 78.0,0"/></circle><circle r="2.2" fill="#e6edf3"><animateMotion dur="5.7s" repeatCount="indefinite" begin="-5.5s" path="M44.0,0 a44.0,44.0 0 1,1 -88.0,0 a44.0,44.0 0 1,1 88.0,0"/></circle><circle r="1.8" fill="#e6edf3"><animateMotion dur="7.4s" repeatCount="indefinite" begin="-1.8s" path="M49.0,0 a49.0,49.0 0 1,1 -98.0,0 a49.0,49.0 0 1,1 98.0,0"/></circle>
+  <text y="52.0" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">Python 58%</text>
 </g>
 <defs><radialGradient id="pl1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f7eea4"/><stop offset=".55" stop-color="#f1e05a"/><stop offset="1" stop-color="#857b32"/></radialGradient></defs>
 <g>
   <animateMotion dur="37s" repeatCount="indefinite" begin="-26.1s" path="M228.0,255 a192,88.32000000000001 0 1,0 384,0 a192,88.32000000000001 0 1,0 -384,0"/>
-  <circle r="28.2" fill="#f1e05a" opacity=".18"/>
-  <circle r="24.2" fill="url(#pl1)"/>
-  <text y="7.3" text-anchor="middle" class="s" font-size="17.4" font-weight="800" fill="#0d1117" fill-opacity=".85">JS</text>
-  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-0.2s" path="M31.17204350479743,0 a31.17204350479743,31.17204350479743 0 1,1 -62.34408700959486,0 a31.17204350479743,31.17204350479743 0 1,1 62.34408700959486,0"/></circle><circle r="2.2" fill="#e6edf3"><animateMotion dur="5.7s" repeatCount="indefinite" begin="-2.4s" path="M36.17204350479743,0 a36.17204350479743,36.17204350479743 0 1,1 -72.34408700959486,0 a36.17204350479743,36.17204350479743 0 1,1 72.34408700959486,0"/></circle><circle r="1.8" fill="#e6edf3"><animateMotion dur="7.4s" repeatCount="indefinite" begin="-0.9s" path="M41.17204350479743,0 a41.17204350479743,41.17204350479743 0 1,1 -82.34408700959486,0 a41.17204350479743,41.17204350479743 0 1,1 82.34408700959486,0"/></circle>
-  <text y="44.2" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">JavaScript 27%</text>
+  <circle r="30.4" fill="#f1e05a" opacity=".18"/>
+  <circle r="26.4" fill="url(#pl1)"/>
+  <text y="7.9" text-anchor="middle" class="s" font-size="19.0" font-weight="800" fill="#0d1117" fill-opacity=".85">JS</text>
+  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-0.2s" path="M33.37888891188162,0 a33.37888891188162,33.37888891188162 0 1,1 -66.75777782376323,0 a33.37888891188162,33.37888891188162 0 1,1 66.75777782376323,0"/></circle><circle r="2.2" fill="#e6edf3"><animateMotion dur="5.7s" repeatCount="indefinite" begin="-2.4s" path="M38.37888891188162,0 a38.37888891188162,38.37888891188162 0 1,1 -76.75777782376323,0 a38.37888891188162,38.37888891188162 0 1,1 76.75777782376323,0"/></circle><circle r="1.8" fill="#e6edf3"><animateMotion dur="7.4s" repeatCount="indefinite" begin="-0.9s" path="M43.37888891188162,0 a43.37888891188162,43.37888891188162 0 1,1 -86.75777782376323,0 a43.37888891188162,43.37888891188162 0 1,1 86.75777782376323,0"/></circle>
+  <text y="46.4" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">JavaScript 33%</text>
 </g>
-<defs><radialGradient id="pl2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#edcebb"/><stop offset=".55" stop-color="#dea584"/><stop offset="1" stop-color="#7a5b49"/></radialGradient></defs>
+<defs><radialGradient id="pl2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d4b180"/><stop offset=".55" stop-color="#b07219"/><stop offset="1" stop-color="#613f0e"/></radialGradient></defs>
 <g>
   <animateMotion dur="48s" repeatCount="indefinite" begin="-41.3s" path="M176.0,255 a244,112.24000000000001 0 1,0 488,0 a244,112.24000000000001 0 1,0 -488,0"/>
-  <circle r="25.3" fill="#dea584" opacity=".18"/>
-  <circle r="21.3" fill="url(#pl2)"/>
-  <text y="6.4" text-anchor="middle" class="s" font-size="15.3" font-weight="800" fill="#0d1117" fill-opacity=".85">Rs</text>
-  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.4s" path="M28.29226398571575,0 a28.29226398571575,28.29226398571575 0 1,1 -56.5845279714315,0 a28.29226398571575,28.29226398571575 0 1,1 56.5845279714315,0"/></circle>
-  <text y="41.3" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">Rust 19%</text>
+  <circle r="19.9" fill="#b07219" opacity=".18"/>
+  <circle r="15.9" fill="url(#pl2)"/>
+  <text y="4.8" text-anchor="middle" class="s" font-size="11.5" font-weight="800" fill="#ffffff" fill-opacity=".85">Jv</text>
+  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.4s" path="M22.903476688821208,0 a22.903476688821208,22.903476688821208 0 1,1 -45.806953377642415,0 a22.903476688821208,22.903476688821208 0 1,1 45.806953377642415,0"/></circle>
+  <text y="35.9" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">Java 3%</text>
 </g>
-<defs><radialGradient id="pl3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d4b180"/><stop offset=".55" stop-color="#b07219"/><stop offset="1" stop-color="#613f0e"/></radialGradient></defs>
+<defs><radialGradient id="pl3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#8eb5e0"/><stop offset=".55" stop-color="#3178c6"/><stop offset="1" stop-color="#1b426d"/></radialGradient></defs>
 <g>
   <animateMotion dur="59s" repeatCount="indefinite" begin="-9.1s" path="M124.0,255 a296,136.16 0 1,0 592,0 a296,136.16 0 1,0 -592,0"/>
-  <circle r="19.7" fill="#b07219" opacity=".18"/>
-  <circle r="15.7" fill="url(#pl3)"/>
-  <text y="4.7" text-anchor="middle" class="s" font-size="11.3" font-weight="800" fill="#ffffff" fill-opacity=".85">Jv</text>
-  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.5s" path="M22.728254538699787,0 a22.728254538699787,22.728254538699787 0 1,1 -45.45650907739957,0 a22.728254538699787,22.728254538699787 0 1,1 45.45650907739957,0"/></circle>
-  <text y="35.7" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">Java 2%</text>
+  <circle r="19.8" fill="#3178c6" opacity=".18"/>
+  <circle r="15.8" fill="url(#pl3)"/>
+  <text y="4.7" text-anchor="middle" class="s" font-size="11.4" font-weight="800" fill="#ffffff" fill-opacity=".85">TS</text>
+  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.5s" path="M22.826671608013257,0 a22.826671608013257,22.826671608013257 0 1,1 -45.653343216026514,0 a22.826671608013257,22.826671608013257 0 1,1 45.653343216026514,0"/></circle>
+  <text y="35.8" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">TypeScript 2%</text>
 </g>
-<defs><radialGradient id="pl4" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#8eb5e0"/><stop offset=".55" stop-color="#3178c6"/><stop offset="1" stop-color="#1b426d"/></radialGradient></defs>
+<defs><radialGradient id="pl4" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f09d88"/><stop offset=".55" stop-color="#e34c26"/><stop offset="1" stop-color="#7d2a15"/></radialGradient></defs>
 <g>
   <animateMotion dur="70s" repeatCount="indefinite" begin="-9.8s" path="M72.0,255 a348,160.08 0 1,0 696,0 a348,160.08 0 1,0 -696,0"/>
-  <circle r="19.7" fill="#3178c6" opacity=".18"/>
+  <circle r="19.7" fill="#e34c26" opacity=".18"/>
   <circle r="15.7" fill="url(#pl4)"/>
-  <text y="4.7" text-anchor="middle" class="s" font-size="11.3" font-weight="800" fill="#ffffff" fill-opacity=".85">TS</text>
-  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.7s" path="M22.66634519517641,0 a22.66634519517641,22.66634519517641 0 1,1 -45.33269039035282,0 a22.66634519517641,22.66634519517641 0 1,1 45.33269039035282,0"/></circle>
-  <text y="35.7" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">TypeScript 2%</text>
+  <text y="4.7" text-anchor="middle" class="s" font-size="11.3" font-weight="800" fill="#ffffff" fill-opacity=".85">HT</text>
+  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.7s" path="M22.70956432749088,0 a22.70956432749088,22.70956432749088 0 1,1 -45.41912865498176,0 a22.70956432749088,22.70956432749088 0 1,1 45.41912865498176,0"/></circle>
+  <text y="35.7" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">HTML 2%</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.36;.42;1" dur="15s" begin="0s" repeatCount="indefinite"/>
   <g><animateMotion dur="15s" repeatCount="indefinite" begin="0s" keyPoints="0;1;1" keyTimes="0;.42;1" calcMode="linear" rotate="auto" path="M-80,70 L920,230"/>
@@ -74,7 +74,7 @@
     <circle r="3.6" fill="#ffffff"/><circle r="7" fill="#ffffff" opacity=".18"/>
   </g>
   <g><animateMotion dur="15s" repeatCount="indefinite" begin="0s" keyPoints="0;1;1" keyTimes="0;.42;1" calcMode="linear" path="M-80,70 L920,230"/>
-    <text x="12" y="-10" class="m" font-size="13" fill="#c9d1d9">BLOOM-GATHER</text>
+    <text x="12" y="-10" class="m" font-size="13" fill="#c9d1d9">Fly-Brain-Free-Throw</text>
   </g>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.36;.42;1" dur="15s" begin="5s" repeatCount="indefinite"/>
@@ -83,7 +83,7 @@
     <circle r="3.6" fill="#ffffff"/><circle r="7" fill="#ffffff" opacity=".18"/>
   </g>
   <g><animateMotion dur="15s" repeatCount="indefinite" begin="5s" keyPoints="0;1;1" keyTimes="0;.42;1" calcMode="linear" path="M-80,150 L920,330"/>
-    <text x="12" y="-10" class="m" font-size="13" fill="#c9d1d9">Fly-Brain-Free-Throw</text>
+    <text x="12" y="-10" class="m" font-size="13" fill="#c9d1d9">Bachelorarbeit-EPA</text>
   </g>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.36;.42;1" dur="15s" begin="10s" repeatCount="indefinite"/>
@@ -92,7 +92,7 @@
     <circle r="3.6" fill="#ffffff"/><circle r="7" fill="#ffffff" opacity=".18"/>
   </g>
   <g><animateMotion dur="15s" repeatCount="indefinite" begin="10s" keyPoints="0;1;1" keyTimes="0;.42;1" calcMode="linear" path="M920,60 L-80,200"/>
-    <text x="12" y="-10" class="m" font-size="13" fill="#c9d1d9">Bachelorarbeit-EPA</text>
+    <text x="12" y="-10" class="m" font-size="13" fill="#c9d1d9">EPA-Bachelorprojekt</text>
   </g>
 </g><text x="34" y="44" class="m" font-size="15" letter-spacing="2.2" fill="#e6edf3">SOLAR SYSTEM · @VAIOS-PECHLEVANIDIS</text><text x="806" y="494" text-anchor="end" class="m" font-size="12.5" fill="#8b949e">planets = languages · moons = repos · comets = recent pushes</text>
 </g>
