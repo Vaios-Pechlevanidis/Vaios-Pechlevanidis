@@ -3,7 +3,7 @@
 
   solar.svg     you are the sun: languages orbit as planets, repos as moons, pushes as comets
   projects.svg  PROJECTS.LIST – pinned repos as a 2x2 grid with language rings
-  shooter.svg   contribution grid that a little ship shoots down, cell by cell
+  shooter.svg   CONTRIB.SHOOTER – a ship clears the contribution grid day by day and keeps score
   stats.svg     Profile Signal – stars, contributions, repos, followers
   social-*.svg  GitHub + LinkedIn pills (two halves of one card, one link each)
 
@@ -427,109 +427,243 @@ def projects_svg(d):
     return frame(h, "\n".join(body), f'{d["name"]} – projects')
 
 
-def shooter_svg(d):
-    weeks = d["weeks"]
-    pitch, cell = 14.6, 11
-    gx = (W - (len(weeks) - 1) * pitch - cell) / 2
-    gy = 44
-    dots_y = gy + 7 * pitch + 16
-    ship_y = dots_y + 40
-    h = ship_y + 40
+SOCKET = "#1a2230"  # a day without contributions, or one already shot
+SHIP = """<ellipse cx="0" cy="2" rx="30" ry="26" fill="url(#halo)"/>
+  <path d="M-5.6 10 L-3.4 23 L-1.2 10 Z M1.2 10 L3.4 23 L5.6 10 Z" fill="url(#flame)">{flicker}</path>
+  <path d="M-4 -5 L-19 8 L-19 13 L-5 10 Z M4 -5 L19 8 L19 13 L5 10 Z" fill="url(#wing)" stroke="#79c0ff" stroke-opacity=".55" stroke-width=".7"/>
+  <path d="M-19 1 V14 M19 1 V14" stroke="#cae8ff" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M0 -24 C3 -18 5 -10 5.2 -2 L6.4 11 L0 8.5 L-6.4 11 L-5.2 -2 C-5 -10 -3 -18 0 -24 Z" fill="url(#hull)" stroke="#cae8ff" stroke-opacity=".7" stroke-width=".8"/>
+  <path d="M0 -14 C2 -11 2.6 -7 2.4 -3 L0 -1 L-2.4 -3 C-2.6 -7 -2 -11 0 -14 Z" fill="#0b2a55" stroke="#a5d6ff" stroke-width=".7"/>"""
 
-    counts = sorted(dd["contributionCount"] for wk in weeks for dd in wk["contributionDays"] if dd["contributionCount"])
+SHOOTER_DEFS = f"""<style>
+  .still{{display:none}} .boom text{{stroke:{BG};stroke-width:3;paint-order:stroke}}
+  @media (prefers-reduced-motion:reduce){{.live{{display:none}}.still{{display:inline}}}}
+</style>
+<defs>
+  <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f3ff"/><stop offset=".5" stop-color="{ACCENT}"/><stop offset="1" stop-color="#1f4fb5"/></linearGradient>
+  <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#388bfd"/><stop offset="1" stop-color="#15315f"/></linearGradient>
+  <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf9e"/><stop offset=".45" stop-color="#f0883e"/><stop offset="1" stop-color="#f0883e" stop-opacity="0"/></linearGradient>
+  <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#79c0ff"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></linearGradient>
+  <linearGradient id="aim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACCENT}" stop-opacity="0"/><stop offset="1" stop-color="{ACCENT}" stop-opacity=".5"/></linearGradient>
+  <radialGradient id="flash"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#a5d6ff" stop-opacity=".8"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="{ACCENT}" stop-opacity=".35"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient>
+</defs>"""
+
+
+def _plural(n, word):
+    return f"{n} {word}" if n == 1 else f"{n} {word}s"
+
+
+def shooter_svg(d):
+    weeks, total = d["weeks"], d["contributions"]
+    left, right = 44, W - 44
+    pitch, cell = 13.6, 10.8
+    gx = right - (len(weeks) - 1) * pitch - cell
+    gy = 108
+    ship_y = gy + 7 * pitch + 42
+    rail_y = ship_y + 32
+    foot_y = rail_y + 24
+    h = foot_y + 38
+    nose_y = ship_y - 24
+
+    days = [dd for wk in weeks for dd in wk["contributionDays"]]
+    counts = sorted(dd["contributionCount"] for dd in days if dd["contributionCount"])
     q = [counts[int(len(counts) * f)] for f in (.25, .5, .75)] if counts else [1, 2, 3]
 
-    def color(c):
-        return GRID_EMPTY if c == 0 else GRID_GREEN[sum(c > t for t in q)]
+    def level(c):
+        return sum(c > t for t in q)
 
     def cx_of(col):
         return gx + col * pitch + cell / 2
 
-    cells, targets = {}, []
+    by_col = {}
     for col, wk in enumerate(weeks):
         for dd in wk["contributionDays"]:
-            row = (dt.date.fromisoformat(dd["date"]).weekday() + 1) % 7
-            cells[(col, row)] = dd
             if dd["contributionCount"]:
-                targets.append((col, row))
+                row = (dt.date.fromisoformat(dd["date"]).weekday() + 1) % 7
+                by_col.setdefault(col, {})[row] = dd["contributionCount"]
 
-    # ---- schedule: ship sweeps left→right, shooting each column bottom-up
-    by_col = {}
-    for col, row in targets:
-        by_col.setdefault(col, []).append(row)
-    t, frames, shots, col_done = 0.8, [], {}, {}
-    prev = min(by_col) if by_col else 0
-    frames.append((0.0, cx_of(prev)))
+    # ---- schedule: ship sweeps left→right, shooting each column bottom-up.
+    # Busy years fire faster so the loop never drags on.
+    pace = max(.08, min(.3, 24 / max(len(counts), 1)))
+    t, shots, score = .8, [], 0
+    prev = min(by_col, default=0)
+    frames, tilt = [(0.0, cx_of(prev))], [(0.0, 0)]
+    rail = [(0.0, 0.0)]
     for col in sorted(by_col):
-        t += max(.14, abs(col - prev) * .045) if col != prev else 0
-        frames.append((t, cx_of(col)))
+        if col != prev:
+            move = max(.14, (col - prev) * .045)
+            frames.append((t, cx_of(prev)))
+            tilt += [(t, 0), (t + move / 2, min(5 + (col - prev) * 2, 16)), (t + move, 0)]
+            t += move
+            frames.append((t, cx_of(col)))
         for row in sorted(by_col[col], reverse=True):
-            travel = .1 + (ship_y - 26 - (gy + row * pitch)) / 900
-            shots[(col, row)] = (t, t + travel)
-            t += .3
-        col_done[col] = t
-        frames.append((t, cx_of(col)))
+            travel = min(.08 + (nose_y - gy - row * pitch) / 900, pace * .9)
+            score += by_col[col][row]
+            shots.append((col, row, by_col[col][row], t, t + travel, score))
+            rail += [(t + travel, rail[-1][1]), (t + travel + .06, score / max(total, 1))]
+            t += pace
         prev = col
-    end = t + .9
-    T = end + 1.4
-    frames += [(end, cx_of(prev)), (T, frames[0][1])]
+    # ---- finale: banner, then the ship flies home and the grid refills behind it
+    cleared = t + .3
+    home = cleared + 1.7
+    back = 1.5
+    T = home + back + .5
+    frames += [(home, cx_of(prev)), (home + back, frames[0][1]), (T, frames[0][1])]
+    tilt += [(home, 0), (home + back * .3, -16), (home + back * .75, -10), (home + back, 0), (T, 0)]
+    rail += [(home, rail[-1][1]), (home + back, 0), (T, 0)]
+
+    def refill(col):
+        """When the ship, eased by cubic-bezier(.4,0,.3,1), passes this column on its way home."""
+        goal = (cx_of(prev) - cx_of(col)) / max(cx_of(prev) - frames[0][1], 1)
+        us = [i / 200 for i in range(201)]
+        u = next((u for u in us if 3 * (1 - u) * u * u + u ** 3 >= goal), 1)
+        return home + back * (1.2 * (1 - u) ** 2 * u + .9 * (1 - u) * u * u + u ** 3)
 
     def kt(*times):
         vals, last = [], 0.0
         for tm in times:
-            v = max(min(tm / T, 1.0), last)
-            vals.append(v)
-            last = v
-        return ";".join(f"{v:.4f}" for v in vals)
+            last = max(min(tm / T, 1.0), last)
+            vals.append(f"{last:.4f}".rstrip("0").rstrip(".") or "0")
+        return ";".join(vals)
 
-    anim = f'dur="{T:.2f}s" repeatCount="indefinite"'
-    reset = T - .35
-    body = []
+    loop = f'dur="{T:.2f}s" repeatCount="indefinite"'
 
-    # twinkling stars
+    def track(what, points, fmt=str, mode=""):
+        """Animate an attribute (or a translate/rotate) through [(time, value)] points."""
+        tag = (f'animateTransform attributeName="transform" type="{what}"' if what in ("translate", "rotate")
+               else f'animate attributeName="{what}"')
+        extra = {"": "", "step": 'calcMode="discrete" ',
+                 "ease": f'calcMode="spline" keySplines="{";".join([".4 0 .3 1"] * (len(points) - 1))}" '}[mode]
+        return (f'<{tag} values="{";".join(fmt(v) for _, v in points)}" '
+                f'keyTimes="{kt(*[tm for tm, _ in points])}" {extra}{loop}/>')
+
+    def xy(p):
+        return f"{p[0]:.1f},{p[1]:.1f}"
+
+    body = [SHOOTER_DEFS]
+
+    # ---- header, same grammar as PROJECTS.LIST; the score counts along with the hits
+    digits = len(str(total))
+    dw, sx = 9.6, right - text_w(f"/{total}", 12, mono=True) - 4
+    body.append(
+        f'<text x="{left}" y="62" class="m fade" font-size="13" font-weight="700" letter-spacing="3" fill="{ACCENT}">CONTRIB.SHOOTER</text>'
+        f'<text x="222" y="62" class="m fade" font-size="12" fill="{MUTED}">./shoot.sh --last-year</text>'
+        f'<text x="{right}" y="62" text-anchor="end" class="m fade" font-size="12" fill="{MUTED}">/{total}</text>'
+        f'<text x="{sx - digits * dw - 8:.1f}" y="62" text-anchor="end" class="m fade" font-size="11" letter-spacing="1.5" fill="{MUTED}">SCORE</text>'
+        f'<line x1="42" y1="74" x2="{W - 42}" y2="74" stroke="{ACCENT}" stroke-opacity=".55" stroke-width="1.5"/>'
+        f'<clipPath id="reel"><rect x="{sx - digits * dw - 1:.1f}" y="48" width="{digits * dw + 2:.1f}" height="18"/></clipPath>')
+    reels = []
+    for p in range(digits):
+        x = sx - (digits - p - .5) * dw
+        points = [(0.0, 0)]
+        for tm, sc in [(s[4], s[5]) for s in shots] + [(home + back * .5, 0)]:
+            digit = sc // 10 ** (digits - p - 1) % 10
+            if digit != points[-1][1]:
+                points.append((tm, digit))
+        strip = "".join(f'<tspan x="{x:.1f}" y="{62 + n * 20}">{n}</tspan>' for n in range(10))
+        reels.append(f'<text>{strip}{track("translate", points, lambda v: f"0,{-20 * v}", "step") if len(points) > 1 else ""}</text>')
+    face = f'class="m" font-size="15" font-weight="700" text-anchor="middle" fill="{STAT_COLORS[3]}"'
+    body.append(f'<g class="live"><g clip-path="url(#reel)" {face}>{"".join(reels)}</g></g>'
+                f'<g class="still"><text x="{sx - digits * dw / 2:.1f}" y="62" {face}>{total}</text></g>')
+
+    # ---- a few stars in the flight lane
     rnd = random.Random(7)
-    for _ in range(18):
-        sx, sy = rnd.uniform(30, W - 30), rnd.uniform(26, h - 20)
-        if gx - 8 < sx < W - gx + 8 and gy - 8 < sy < gy + 7 * pitch + 8:
-            continue
-        body.append(f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="{rnd.choice([1, 1.3, 1.6])}" fill="{MUTED}" opacity=".5">'
-                    f'<animate attributeName="opacity" values=".15;.7;.15" dur="{rnd.uniform(2.5, 5):.1f}s" begin="{rnd.uniform(0, 3):.1f}s" repeatCount="indefinite"/></circle>')
+    for _ in range(26):
+        body.append(f'<circle cx="{rnd.uniform(left, right):.0f}" cy="{rnd.uniform(gy + 7 * pitch + 8, rail_y - 8):.0f}" r="{rnd.choice([.6, .8, 1.1])}" fill="#c9d8ea" opacity=".35">'
+                    f'<animate attributeName="opacity" values=".12;.6;.12" dur="{rnd.uniform(2.5, 5):.1f}s" begin="-{rnd.uniform(0, 5):.1f}s" repeatCount="indefinite"/></circle>')
 
-    for (col, row), dd in cells.items():
-        x, y = gx + col * pitch, gy + row * pitch
-        c = color(dd["contributionCount"])
-        title = f'<title>{dd["date"]}: {dd["contributionCount"]} contributions</title>'
-        if (col, row) not in shots:
-            body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="{c}">{title}</rect>')
-            continue
-        fire, hit = shots[(col, row)]
-        ccx, ccy = x + cell / 2, y + cell / 2
+    # ---- axes: months above, weekdays on the left
+    label = f'class="m" font-size="10" fill="{MUTED}"'
+    starts = [(col, dt.date.fromisoformat(wk["contributionDays"][0]["date"])) for col, wk in enumerate(weeks)]
+    marks = [(col, day) for i, (col, day) in enumerate(starts) if i == 0 or day.month != starts[i - 1][1].month]
+    for i, (col, day) in enumerate(marks):
+        nxt = marks[i + 1][0] if i + 1 < len(marks) else len(weeks)
+        if nxt - col >= 2:
+            body.append(f'<text x="{gx + col * pitch:.1f}" y="{gy - 9}" {label}>{day:%b}</text>')
+    for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        body.append(f'<text x="{left}" y="{gy + row * pitch + cell - 2:.1f}" {label}>{name}</text>')
+
+    # ---- grid: empty sockets first, contribution cells on top
+    size = f'width="{cell}" height="{cell}" rx="2.6"'
+    sockets, live, still, booms = [], [], [], []
+    for col, wk in enumerate(weeks):
+        for dd in wk["contributionDays"]:
+            row = (dt.date.fromisoformat(dd["date"]).weekday() + 1) % 7
+            n = dd["contributionCount"]
+            sockets.append(f'<rect x="{gx + col * pitch:.1f}" y="{gy + row * pitch:.1f}" {size}><title>{dd["date"]}: {_plural(n, "contribution")}</title></rect>')
+    for i, (col, row, n, _, hit, _) in enumerate(shots):
+        x, y, lv = gx + col * pitch, gy + row * pitch, level(n)
+        c = GRID_GREEN[lv]
+        rect = f'<rect x="{x:.1f}" y="{y:.1f}" {size} fill="{c}"'
+        still.append(rect + "/>")
+        again = refill(col)
+        live.append(rect + '><animate attributeName="fill" calcMode="discrete" '
+                    f'values="{c};#eafff0;{SOCKET};#b6f5c2;{c}" keyTimes="{kt(0, hit, hit + .09, again, again + .12)}" {loop}/></rect>')
+        r = 9 + lv * 2.5  # bigger days, bigger bang
+        drift = 15 if i % 2 else -15  # neighbours part ways, so their numbers stay readable
+        rays = " ".join(f"M{math.cos(a) * r * .5:.1f} {math.sin(a) * r * .5:.1f}L{math.cos(a) * r:.1f} {math.sin(a) * r:.1f}"
+                        for a in (math.pi * (k / 4 + .125) for k in range(8)))
+        booms.append(
+            f'<g class="boom" transform="translate({x + cell / 2:.1f},{y + cell / 2:.1f})" opacity="0">'
+            f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{kt(0, hit, hit + .02, hit + .3, hit + .75, T)}" {loop}/>'
+            f'<path d="{rays}"><animateTransform attributeName="transform" type="scale" values=".3;.3;1.15;1.15" keyTimes="{kt(0, hit, hit + .5, T)}" {loop}/></path>'
+            f'<text y="3">+{n}<animate attributeName="x" values="0;0;{drift};{drift}" keyTimes="{kt(0, hit, hit + .75, T)}" {loop}/></text></g>')
+    body.append(f'<g fill="{SOCKET}" stroke="#2a3649" stroke-width=".6">{"".join(sockets)}</g>')
+    body.append(f'<g class="live">{"".join(live)}</g><g class="still">{"".join(still)}</g>')
+
+    # ---- progress rail + footer
+    rw = right - left
+    body.append(f'<rect x="{left}" y="{rail_y}" width="{rw}" height="2" rx="1" fill="{INNER}" fill-opacity=".6"/>')
+    if shots:
+        body.append(f'<g class="live"><rect x="{left}" y="{rail_y}" width="0" height="2" rx="1" fill="{GRID_GREEN[3]}">'
+                    f'{track("width", rail, lambda v: f"{rw * v:.0f}")}</rect></g>')
+    best = max(days, key=lambda dd: dd["contributionCount"], default=None)
+    streak = run = 0
+    for dd in days:
+        run = run + 1 if dd["contributionCount"] else 0
+        streak = max(streak, run)
+    facts = [("active days", str(len(counts))), ("longest streak", _plural(streak, "day"))]
+    if counts:
+        day = dt.date.fromisoformat(best["date"])
+        facts.insert(0, ("best day", f'{best["contributionCount"]} on {day:%b} {day.day}'))
+    spans = "".join(f'<tspan dx="{22 if i else 0}">{k} </tspan><tspan fill="{TEXT}" font-weight="700">{v}</tspan>'
+                    for i, (k, v) in enumerate(facts))
+    body.append(f'<text x="{left}" y="{foot_y}" class="m" font-size="11" fill="{MUTED}">{spans}</text>')
+    lx = right - 28 - 5 * 13.6
+    body.append(f'<text x="{lx - 6:.1f}" y="{foot_y}" text-anchor="end" {label}>Less</text>'
+                + "".join(f'<rect x="{lx + i * 13.6:.1f}" y="{foot_y - 9}" {size} fill="{c}"/>' for i, c in enumerate([SOCKET] + GRID_GREEN))
+                + f'<text x="{right}" y="{foot_y}" text-anchor="end" {label}>More</text>')
+
+    # ---- the action: one bolt is enough, shots never overlap
+    ship_x = frames[0][1]
+    if shots:
+        fly, on, flash = [(0.0, (ship_x, nose_y))], [(0.0, 0)], [(0.0, 0)]
+        for col, row, _, fire, hit, _ in shots:
+            fly += [(fire, (cx_of(col), nose_y - 6)), (hit, (cx_of(col), gy + row * pitch + cell / 2))]
+            on += [(fire, 1), (hit, 0)]
+            flash += [(fire, .9), (fire + min(.07, pace / 2), 0)]
+        fly.append((T, fly[-1][1]))
+        body.append('<g class="live">'
+                    f'<g opacity="0">{track("opacity", on, mode="step")}'
+                    f'<rect x="-1.3" y="0" width="2.6" height="15" rx="1.3" fill="url(#bolt)">{track("translate", fly, xy)}</rect></g>'
+                    f'<g fill="#d7ffe0" stroke="{GRID_GREEN[3]}" stroke-width="1.6" stroke-linecap="round" class="m" font-size="10" font-weight="700" text-anchor="middle">'
+                    f'{"".join(booms)}</g></g>')
+        flicker = ('<animate attributeName="d" values="M-5.6 10 L-3.4 23 L-1.2 10 Z M1.2 10 L3.4 23 L5.6 10 Z;M-5 10 L-3.4 17 L-1.8 10 Z M1.8 10 L3.4 17 L5 10 Z;'
+                   'M-5.6 10 L-3.4 23 L-1.2 10 Z M1.2 10 L3.4 23 L5.6 10 Z" dur=".22s" repeatCount="indefinite"/>')
         body.append(
-            f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2.5" fill="{c}">{title}'
-            f'<animate attributeName="fill" calcMode="discrete" values="{c};#b6f5c2;{GRID_EMPTY};{c}" keyTimes="{kt(0, hit, hit + .12, reset)}" {anim}/></rect>'
-            f'<circle cx="{ccx:.1f}" cy="{ccy:.1f}" r="5" fill="none" stroke="#3fb950" stroke-width="2" opacity="0">'
-            f'<animate attributeName="r" values="5;5;13;13" keyTimes="{kt(0, hit, hit + .55, T)}" {anim}/>'
-            f'<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="{kt(0, hit, hit + .03, hit + .6, T)}" {anim}/></circle>'
-            f'<rect x="{ccx - 1:.1f}" y="{ship_y - 26}" width="2" height="8" rx="1" fill="#79c0ff" opacity="0">'
-            f'<animate attributeName="y" values="{ship_y - 26};{ship_y - 26};{ccy - 4:.1f};{ccy - 4:.1f}" keyTimes="{kt(0, fire, hit, T)}" {anim}/>'
-            f'<animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="{kt(0, fire, hit)}" {anim}/></rect>')
-
-    # score dots: one per cleared column
-    for col, done in col_done.items():
-        body.append(f'<circle cx="{cx_of(col):.1f}" cy="{dots_y}" r="3.2" fill="#3fb950" opacity=".18">'
-                    f'<animate attributeName="opacity" calcMode="discrete" values=".18;1;.18" keyTimes="{kt(0, done, reset)}" {anim}/></circle>')
-
-    # the ship
-    xs = ";".join(f"{x:.1f},{ship_y}" for _, x in frames)
-    body.append(f"""
-<defs><linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5d6ff"/><stop offset=".55" stop-color="#4493f8"/><stop offset="1" stop-color="#1f4fb5"/></linearGradient></defs>
-<g transform="translate({frames[0][1]:.1f},{ship_y})">
-  <animateTransform attributeName="transform" type="translate" values="{xs}" keyTimes="{kt(*[tm for tm, _ in frames])}" {anim}/>
-  <path d="M-4 9 L0 22 L4 9 Z" fill="#f0883e"><animate attributeName="d" values="M-4 9 L0 22 L4 9 Z;M-3.5 9 L0 16 L3.5 9 Z;M-4 9 L0 22 L4 9 Z" dur=".25s" repeatCount="indefinite"/></path>
-  <path d="M0 -26 L7 -6 L8 4 L17 13 L5 9 L0 11 L-5 9 L-17 13 L-8 4 L-7 -6 Z" fill="url(#hull)" stroke="#cae8ff" stroke-opacity=".5" stroke-width=".8"/>
-  <circle cx="0" cy="-6" r="3.2" fill="#e6f3ff"/>
-</g>""")
-    return frame(h, "\n".join(body), f'{d["contributions"]} contributions in the last year', inner=False)
+            f'<g class="live"><g transform="translate({ship_x:.1f},{ship_y:.1f})">'
+            f'{track("translate", frames, lambda x: xy((x, ship_y)), "ease")}'
+            f'<rect x="-.5" y="{gy - ship_y:.1f}" width="1" height="{nose_y - gy:.1f}" fill="url(#aim)"/>'
+            f'<circle cy="-26" r="10" fill="url(#flash)" opacity="0">{track("opacity", flash, mode="step")}</circle>'
+            f'<g>{track("rotate", tilt)}{SHIP.format(flicker=flicker)}</g></g></g>')
+        bx, by = gx + ((len(weeks) - 1) * pitch + cell) / 2, gy + 3.5 * pitch - 1.4
+        body.append(
+            f'<g class="live"><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{kt(0, cleared, cleared + .2, home - .2, home, T)}" {loop}/>'
+            f'<rect x="{bx - 118:.1f}" y="{by - 19:.1f}" width="236" height="38" rx="19" fill="{BG}" fill-opacity=".94" stroke="{GRID_GREEN[3]}" stroke-width="1.4"/>'
+            f'<text x="{bx + 1.5:.1f}" y="{by + 5:.1f}" text-anchor="middle" class="m" font-size="14" font-weight="700" letter-spacing="3" fill="{GRID_GREEN[3]}">YEAR CLEARED</text></g></g>')
+    body.append(f'<g class="{"still" if shots else ""}" transform="translate({W / 2},{ship_y:.1f})">{SHIP.format(flicker="")}</g>')
+    return frame(round(h), "\n".join(body), f"{_plural(total, 'contribution')} in the last year")
 
 
 def stats_svg(d):
