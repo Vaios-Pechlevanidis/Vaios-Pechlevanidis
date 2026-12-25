@@ -38,7 +38,7 @@
   <circle r="30.4" fill="#f1e05a" opacity=".18"/>
   <circle r="26.4" fill="url(#pl1)"/>
   <text y="7.9" text-anchor="middle" class="s" font-size="19.0" font-weight="800" fill="#0d1117" fill-opacity=".85">JS</text>
-  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-0.2s" path="M33.37888891188162,0 a33.37888891188162,33.37888891188162 0 1,1 -66.75777782376323,0 a33.37888891188162,33.37888891188162 0 1,1 66.75777782376323,0"/></circle><circle r="2.2" fill="#e6edf3"><animateMotion dur="5.7s" repeatCount="indefinite" begin="-2.4s" path="M38.37888891188162,0 a38.37888891188162,38.37888891188162 0 1,1 -76.75777782376323,0 a38.37888891188162,38.37888891188162 0 1,1 76.75777782376323,0"/></circle><circle r="1.8" fill="#e6edf3"><animateMotion dur="7.4s" repeatCount="indefinite" begin="-0.9s" path="M43.37888891188162,0 a43.37888891188162,43.37888891188162 0 1,1 -86.75777782376323,0 a43.37888891188162,43.37888891188162 0 1,1 86.75777782376323,0"/></circle>
+  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-0.2s" path="M33.35738212565502,0 a33.35738212565502,33.35738212565502 0 1,1 -66.71476425131004,0 a33.35738212565502,33.35738212565502 0 1,1 66.71476425131004,0"/></circle><circle r="2.2" fill="#e6edf3"><animateMotion dur="5.7s" repeatCount="indefinite" begin="-2.4s" path="M38.35738212565502,0 a38.35738212565502,38.35738212565502 0 1,1 -76.71476425131004,0 a38.35738212565502,38.35738212565502 0 1,1 76.71476425131004,0"/></circle><circle r="1.8" fill="#e6edf3"><animateMotion dur="7.4s" repeatCount="indefinite" begin="-0.9s" path="M43.35738212565502,0 a43.35738212565502,43.35738212565502 0 1,1 -86.71476425131004,0 a43.35738212565502,43.35738212565502 0 1,1 86.71476425131004,0"/></circle>
   <text y="46.4" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">JavaScript 33%</text>
 </g>
 <defs><radialGradient id="pl2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d4b180"/><stop offset=".55" stop-color="#b07219"/><stop offset="1" stop-color="#613f0e"/></radialGradient></defs>
@@ -46,8 +46,8 @@
   <animateMotion dur="48s" repeatCount="indefinite" begin="-41.3s" path="M176.0,255 a244,112.24000000000001 0 1,0 488,0 a244,112.24000000000001 0 1,0 -488,0"/>
   <circle r="19.9" fill="#b07219" opacity=".18"/>
   <circle r="15.9" fill="url(#pl2)"/>
-  <text y="4.8" text-anchor="middle" class="s" font-size="11.5" font-weight="800" fill="#ffffff" fill-opacity=".85">Jv</text>
-  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.4s" path="M22.903476688821208,0 a22.903476688821208,22.903476688821208 0 1,1 -45.806953377642415,0 a22.903476688821208,22.903476688821208 0 1,1 45.806953377642415,0"/></circle>
+  <text y="4.8" text-anchor="middle" class="s" font-size="11.4" font-weight="800" fill="#ffffff" fill-opacity=".85">Jv</text>
+  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.4s" path="M22.90176906339682,0 a22.90176906339682,22.90176906339682 0 1,1 -45.80353812679364,0 a22.90176906339682,22.90176906339682 0 1,1 45.80353812679364,0"/></circle>
   <text y="35.9" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">Java 3%</text>
 </g>
 <defs><radialGradient id="pl3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#8eb5e0"/><stop offset=".55" stop-color="#3178c6"/><stop offset="1" stop-color="#1b426d"/></radialGradient></defs>
@@ -56,7 +56,7 @@
   <circle r="19.8" fill="#3178c6" opacity=".18"/>
   <circle r="15.8" fill="url(#pl3)"/>
   <text y="4.7" text-anchor="middle" class="s" font-size="11.4" font-weight="800" fill="#ffffff" fill-opacity=".85">TS</text>
-  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.5s" path="M22.826671608013257,0 a22.826671608013257,22.826671608013257 0 1,1 -45.653343216026514,0 a22.826671608013257,22.826671608013257 0 1,1 45.653343216026514,0"/></circle>
+  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.5s" path="M22.82510914882319,0 a22.82510914882319,22.82510914882319 0 1,1 -45.65021829764638,0 a22.82510914882319,22.82510914882319 0 1,1 45.65021829764638,0"/></circle>
   <text y="35.8" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">TypeScript 2%</text>
 </g>
 <defs><radialGradient id="pl4" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#f09d88"/><stop offset=".55" stop-color="#e34c26"/><stop offset="1" stop-color="#7d2a15"/></radialGradient></defs>
@@ -65,7 +65,7 @@
   <circle r="19.7" fill="#e34c26" opacity=".18"/>
   <circle r="15.7" fill="url(#pl4)"/>
   <text y="4.7" text-anchor="middle" class="s" font-size="11.3" font-weight="800" fill="#ffffff" fill-opacity=".85">HT</text>
-  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.7s" path="M22.70956432749088,0 a22.70956432749088,22.70956432749088 0 1,1 -45.41912865498176,0 a22.70956432749088,22.70956432749088 0 1,1 45.41912865498176,0"/></circle>
+  <circle r="2.6" fill="#e6edf3"><animateMotion dur="4.0s" repeatCount="indefinite" begin="-1.7s" path="M22.70822320812294,0 a22.70822320812294,22.70822320812294 0 1,1 -45.41644641624588,0 a22.70822320812294,22.70822320812294 0 1,1 45.41644641624588,0"/></circle>
   <text y="35.7" text-anchor="middle" class="m" font-size="13" font-weight="600" fill="#e6edf3" stroke="#05070b" stroke-width="3" paint-order="stroke">HTML 2%</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.04;.36;.42;1" dur="15s" begin="0s" repeatCount="indefinite"/>
